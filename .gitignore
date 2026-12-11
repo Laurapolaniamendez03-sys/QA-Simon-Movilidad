@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Variables y credenciales
+.env
+.env.*
+!.env.example
+
+# Appium y registros
+*.log
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
