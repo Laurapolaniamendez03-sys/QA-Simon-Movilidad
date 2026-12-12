@@ -1,0 +1,14 @@
+{
+    "login_exitoso": {
+        "usuario": "bod@example.com"
+    },
+    "login_fallido": {
+        "usuario": "alice@example.com",
+        "mensaje_esperado": "Sorry this user has been locked out."
+    },
+    "producto": {
+        "nombre": "Sauce Labs Backpack",
+        "precio": "$ 29.99",
+        "cantidad": "1"
+    }
+}
