@@ -1,444 +1,451 @@
-# 
+# Proyecto de Automatización QA – Simón Movilidad
 
-# \# Proyecto de Automatización QA – Simón Movilidad
+## 1. Descripción
 
-# 
+Proyecto de automatización de pruebas funcionales para una aplicación móvil Android y de pruebas de servicios API REST.
 
-# \## 1. Descripción
+El objetivo es validar funcionalidades principales de una aplicación de comercio electrónico mediante pruebas automatizadas, aplicando buenas prácticas de organización, reutilización de código y validación de resultados.
 
-# 
+El proyecto utiliza Sauce Labs My Demo App como aplicación móvil de prueba y JSONPlaceholder como servicio API independiente.
 
-# Proyecto de automatización de pruebas funcionales para una aplicación móvil Android y de pruebas de servicios API REST.
+## 2. Tecnologías utilizadas
 
-# 
+| Tecnología | Uso |
 
-# El objetivo es validar funcionalidades principales de una aplicación de comercio electrónico mediante pruebas automatizadas, aplicando buenas prácticas de organización, reutilización de código y validación de resultados.
+|---|---|
 
-# 
+| Python | Lenguaje de programación |
 
-# El proyecto utiliza Sauce Labs My Demo App como aplicación móvil de prueba y JSONPlaceholder como servicio API independiente.
+| Pytest | Ejecución y organización de pruebas |
 
-# 
+| Appium | Automatización de la aplicación Android |
 
-# \## 2. Tecnologías utilizadas
+| UiAutomator2 | Interacción con el dispositivo Android |
 
-# 
+| Appium-Python-Client | Comunicación entre Python y Appium |
 
-# | Tecnología | Uso |
+| Requests | Envío de solicitudes HTTP |
 
-# |---|---|
+| JSON Schema | Validación de estructuras JSON |
 
-# | Python | Lenguaje de programación |
+| python-dotenv | Lectura de variables de entorno |
 
-# | Pytest | Ejecución y organización de pruebas |
+| Android Debug Bridge (ADB) | Comunicación con el dispositivo Android |
 
-# | Appium | Automatización de la aplicación Android |
+## 3. Estructura del proyecto
 
-# | UiAutomator2 | Interacción con el dispositivo Android |
+```text
 
-# | Appium-Python-Client | Comunicación entre Python y Appium |
+QA-Simon-Movilidad/
 
-# | Requests | Envío de solicitudes HTTP |
+│
 
-# | JSON Schema | Validación de estructuras JSON |
+├── api_tests/
 
-# | python-dotenv | Lectura de variables de entorno |
+│   ├── __init__.py
 
-# | Android Debug Bridge (ADB) | Comunicación con el dispositivo Android |
+│   ├── conftest.py
 
-# 
+│   └── test_api.py
 
-# \## 3. Estructura del proyecto
+│
 
-# 
+├── pages/
 
-# ```text
+│   ├── cart_page.py
 
-# QA-Simon-Movilidad/
+│   ├── login_page.py
 
-# │
+│   └── product_page.py
 
-# ├── api\_tests/
+│
 
-# │   ├── \_\_init\_\_.py
+├── tests/
 
-# │   ├── conftest.py
+│   ├── test_carrito.py
 
-# │   └── test\_api.py
+│   ├── test_detalle_producto.py
 
-# │
+│   ├── test_login.py
 
-# ├── pages/
+│   └── test_login_fallido.py
 
-# │   ├── \_\_init\_\_.py
+│
 
-# │   ├── cart\_page.py
+├── evidencias/
 
-# │   ├── login\_page.py
+│   └── carrito.png
 
-# │   └── product\_page.py
+│
 
-# │
+├── .env.example
 
-# ├── tests/
+├── .gitignore
 
-# │   ├── test\_carrito.py
+├── AI_USAGE.md
 
-# │   ├── test\_detalle\_producto.py
+├── conftest.py
 
-# │   ├── test\_login.py
+├── README.md
 
-# │   └── test\_login\_fallido.py
+├── requirements.txt
 
-# │
+├── TEST_CASES.md
 
-# ├── evidencias/
+└── test_data.json
 
-# │   └── carrito.png
+```
 
-# │
+## 4. Requisitos previos
 
-# ├── .env.example
+El entorno utilizado para desarrollar y ejecutar las pruebas fue:
 
-# ├── .gitignore
+| Herramienta | Versión |
 
-# ├── AI\_USAGE.md
+|---|---|
 
-# ├── conftest.py
+| Sistema operativo | Windows 11 |
 
-# ├── README.md
+| Python | 3.14.3 |
 
-# ├── TEST\_CASES.md
+| Node.js | 26.15.0 |
 
-# └── test\_data.json
+| npm | 11.21.3 |
 
-# ```
+| Appium | 4.1.0 |
 
-# 
+| UiAutomator2 | 10.7.1 |
 
-# \## 4. Requisitos previos
+| Appium-Python-Client | 6.7.0 |
 
-# 
+| Pytest | 9.2.0 |
 
-# Antes de ejecutar el proyecto, se requiere:
+| Requests | 2.32.5 |
 
-# 
+| jsonschema | 4.26.0 |
 
-# \- Python 3.14 o compatible.
+| python-dotenv | 1.2.4 |
 
-# \- Node.js y npm.
+| Java (JDK de Android Studio) | OpenJDK 21.0.7 |
 
-# \- Appium Server.
+| Android SDK Platform | 36 |
 
-# \- Driver UiAutomator2 de Appium.
+| Android Build Tools | 35.0.0 y 36.1.0 |
 
-# \- Dispositivo Android físico o emulador configurado.
+| Android Platform-Tools | 36.0.0 |
 
-# \- Depuración USB habilitada si se utiliza un dispositivo físico.
+También se requiere:
 
-# \- ADB instalado y disponible.
+- Android Studio o una instalación del Android SDK.
 
-# \- Sauce Labs My Demo App instalada en el dispositivo.
+- Un dispositivo Android físico con depuración USB habilitada.
 
-# 
+- La aplicación Sauce Labs My Demo App instalada en el dispositivo.
 
-# Para las pruebas de API se necesita conexión a internet.
+- Conexión a internet para ejecutar las pruebas de API.
 
-# 
+- Git para clonar el repositorio.
 
-# \## 5. Instalación y configuración
+Las versiones indicadas corresponden al entorno utilizado durante el desarrollo. Se recomienda mantener versiones compatibles de las herramientas al configurar otro equipo.
 
-# 
+## 5. Instalación y configuración
 
-# \### 5.1. Instalar dependencias de Python
+### 5.1. Clonar el repositorio
 
-# 
+```bash
 
-# Ejecutar en la terminal:
+git clone https://github.com/Laurapolaniamendez03-sys/QA-Simon-Movilidad.git
 
-# 
+cd QA-Simon-Movilidad
 
-# ```bash
+```
 
-# python -m pip install pytest Appium-Python-Client requests jsonschema python-dotenv
+### 5.2. Instalar las dependencias de Python
 
-# ```
+Se recomienda utilizar un entorno virtual:
 
-# 
+```bash
 
-# \### 5.2. Configurar Appium
+python -m venv .venv
 
-# 
+```
 
-# Instalar Appium mediante npm:
+Activarlo en Windows:
 
-# 
+```cmd
 
-# ```bash
+.venv\Scripts\activate
 
-# npm install -g appium
+```
 
-# ```
+Instalar las dependencias:
 
-# 
+```bash
 
-# Instalar el driver UiAutomator2:
+python -m pip install -r requirements.txt
 
-# 
+```
 
-# ```bash
+### 5.3. Instalar y configurar Appium
 
-# appium driver install uiautomator2
+Instalar Appium mediante npm:
 
-# ```
+```bash
 
-# 
+npm install -g appium
 
-# Iniciar el servidor:
+```
 
-# 
+Instalar el driver UiAutomator2:
 
-# ```bash
+```bash
 
-# appium
+appium driver install uiautomator2
 
-# ```
+```
 
-# 
+Comprobar la instalación:
 
-# Mantener el servidor activo durante la ejecución de las pruebas móviles.
+```bash
 
-# 
+appium --version
 
-# \### 5.3. Configurar variables de entorno
+appium driver list --installed
 
-# 
+```
 
-# Crear un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example`.
+### 5.4. Configurar Java y Android SDK
 
-# 
+Configurar las variables de entorno en Windows, ajustando las rutas de acuerdo con la ubicación de las instalaciones:
 
-# Contenido:
+```cmd
 
-# 
+set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
 
-# ```env
+set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
 
-# BASE\_URL=https://jsonplaceholder.typicode.com
+set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
 
-# ```
+```
 
-# 
+Estas instrucciones configuran las variables para la ventana actual de CMD. Para utilizarlas en otras sesiones, deben configurarse como variables de entorno de Windows.
 
-# Este archivo contiene la URL base utilizada por las pruebas de API.
+Comprobar Java:
 
-# 
+```cmd
 
-# El archivo `.env` está excluido del control de versiones mediante `.gitignore`.
+"%JAVA_HOME%\bin\java.exe" -version
 
-# 
+```
 
-# \### 5.4. Configurar el dispositivo Android
+Comprobar ADB:
 
-# 
+```cmd
 
-# 1\. Habilitar las opciones de desarrollador.
+"%ANDROID_HOME%\platform-tools\adb.exe" version
 
-# 2\. Activar la depuración USB.
+```
 
-# 3\. Conectar el dispositivo al computador.
+Verificar los requisitos de UiAutomator2:
 
-# 4\. Verificar la conexión mediante:
+```cmd
 
-# 
+appium driver doctor uiautomator2
 
-# ```bash
+```
 
-# adb devices
+### 5.5. Configurar el dispositivo Android
 
-# ```
+Para ejecutar las pruebas móviles se utiliza un dispositivo Android físico.
 
-# 
+Pasos:
 
-# El dispositivo debe aparecer en la lista de dispositivos conectados.
+1. Activar las opciones de desarrollador del dispositivo.
 
-# 
+2. Habilitar la depuración USB.
 
-# \## 6. Ejecución de las pruebas
+3. Conectar el teléfono al computador mediante USB.
 
-# 
+4. Autorizar la conexión cuando el dispositivo lo solicite.
 
-# Ejecutar los comandos desde la raíz del proyecto.
+5. Verificar la conexión:
 
-# 
+```cmd
 
-# \### 6.1. Ejecutar todas las pruebas
+"%ANDROID_HOME%\platform-tools\adb.exe" devices
 
-# 
+```
 
-# ```bash
+El dispositivo debe aparecer con el estado `device`.
 
-# python -m pytest -v
+La configuración del dispositivo utilizado se encuentra en `conftest.py`. Si se conecta otro teléfono, se debe actualizar el valor de `options.udid` con el identificador que muestra el comando anterior.
 
-# ```
+La aplicación Sauce Labs My Demo App debe estar instalada antes de ejecutar las pruebas móviles. El paquete utilizado es:
 
-# 
+```text
 
-# \### 6.2. Ejecutar solamente las pruebas móviles
+com.saucelabs.mydemoapp.android
 
-# 
+```
 
-# ```bash
+El proyecto utiliza un dispositivo físico porque permitió ejecutar las pruebas directamente en el teléfono disponible durante el desarrollo, sin depender de un emulador.
 
-# python -m pytest tests -v
+### 5.6. Configurar las variables de entorno de API
 
-# ```
+Crear un archivo `.env` en la raíz del proyecto tomando como referencia `.env.example`.
 
-# 
+Contenido:
 
-# \### 6.3. Ejecutar solamente las pruebas de API
+```env
 
-# 
+BASE_URL=https://jsonplaceholder.typicode.com
 
-# ```bash
+```
 
-# python -m pytest api\_tests -v
+La variable `BASE_URL` contiene la dirección base utilizada por las pruebas de API.
 
-# ```
+El archivo `.env` está excluido del control de versiones mediante `.gitignore`. No se deben publicar archivos con información privada o credenciales.
 
-# 
+## 6. Ejecución de las pruebas
 
-# \### 6.4. Ejecutar una prueba específica
+Los siguientes comandos deben ejecutarse desde la raíz del proyecto.
 
-# 
+### 6.1. Iniciar el servidor Appium
 
-# Ejemplo:
+Abrir una ventana de CMD, configurar las variables de entorno y ejecutar:
 
-# 
+```cmd
 
-# ```bash
+set "JAVA_HOME=C:\Program Files\Android\Android Studio\jbr"
 
-# python -m pytest tests/test\_login.py -v
+set "ANDROID_HOME=%LOCALAPPDATA%\Android\Sdk"
 
-# ```
+set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
 
-# 
+appium
 
-# \## 7. Organización y buenas prácticas
+```
 
-# 
+Mantener esta ventana abierta durante la ejecución de las pruebas móviles.
 
-# \### Automatización móvil
+### 6.2. Ejecutar todas las pruebas
 
-# 
+Desde otra ventana de CMD:
 
-# Se utiliza el patrón Page Object Model (POM) para separar los elementos y acciones de cada pantalla de los casos de prueba.
+```bash
 
-# 
+python -m pytest -v
 
-# Las clases de página se encuentran en `pages/`:
+```
 
-# 
+### 6.3. Ejecutar solamente las pruebas móviles
 
-# \- `LoginPage`: acciones relacionadas con el inicio de sesión.
+```bash
 
-# \- `ProductPage`: navegación y acciones sobre productos.
+python -m pytest tests -v
 
-# \- `CartPage`: operaciones y validaciones del carrito.
+```
 
-# 
+### 6.4. Ejecutar solamente las pruebas de API
 
-# Las pruebas se encuentran en `tests/` y utilizan fixtures de Pytest para inicializar y cerrar las sesiones de Appium.
+```bash
 
-# 
+python -m pytest api_tests -v
 
-# Se emplean selectores por Accessibility ID y resource-id, junto con esperas explícitas para mejorar la estabilidad de las interacciones.
+```
 
-# 
+### 6.5. Ejecutar una prueba específica
 
-# \### Automatización API
+Ejemplo:
 
-# 
+```bash
 
-# Las pruebas se encuentran en `api\_tests/` y utilizan Requests para enviar solicitudes HTTP.
+python -m pytest tests/test_login.py -v
 
-# 
+```
 
-# Se validan:
+## 7. Organización y buenas prácticas
 
-# 
+### Automatización móvil
 
-# \- Códigos de respuesta HTTP.
+Se utiliza el patrón Page Object Model (POM) para separar los elementos y acciones de cada pantalla de los casos de prueba.
 
-# \- Encabezados Content-Type.
+Las clases de página se encuentran en `pages/`:
 
-# \- Estructura de respuestas mediante JSON Schema.
+- `LoginPage`: acciones relacionadas con el inicio de sesión.
 
-# \- Creación de recursos con datos dinámicos.
+- `ProductPage`: navegación y acciones sobre productos.
 
-# \- Tiempo de respuesta de una consulta GET.
+- `CartPage`: operaciones y validaciones del carrito.
 
-# 
+Las pruebas se encuentran en `tests/` y utilizan fixtures de Pytest para inicializar y cerrar las sesiones de Appium.
 
-# La configuración de la URL base se obtiene desde variables de entorno.
+Se emplean selectores por Accessibility ID y resource-id, junto con esperas explícitas para mejorar la estabilidad de las interacciones.
 
-# 
+Los datos utilizados en las pruebas móviles están separados en `test_data.json`.
 
-# \### Datos de prueba
+### Automatización API
 
-# 
+Las pruebas se encuentran en `api_tests/` y utilizan Requests para enviar solicitudes HTTP.
 
-# Los datos utilizados en las pruebas móviles están separados en `test\_data.json`, facilitando su mantenimiento y reutilización.
+Se validan:
 
-# 
+- Códigos de respuesta HTTP.
 
-# \## 8. Resultados de ejecución
+- Encabezados Content-Type.
 
-# 
+- Estructura de respuestas mediante JSON Schema.
 
-# En la última ejecución integrada se obtuvieron los siguientes resultados:
+- Creación de recursos con datos dinámicos.
 
-# 
+- Tiempo de respuesta de una consulta GET.
 
-# | Módulo | Pruebas aprobadas |
+- Respuestas negativas ante recursos inexistentes.
 
-# |---|---:|
+La URL base se obtiene desde variables de entorno mediante `python-dotenv`.
 
-# | Automatización móvil | 4 |
+### Justificación de las herramientas
 
-# | Automatización API | 3 |
+Se seleccionó Appium porque permite automatizar aplicaciones Android mediante interacciones con elementos de la interfaz y utilizar un dispositivo físico.
 
-# | \*\*Total\*\* | \*\*7\*\* |
+Python se utilizó por su sintaxis sencilla y por la disponibilidad de librerías para automatización móvil y pruebas de API.
 
-# 
+Pytest permite organizar los casos de prueba, reutilizar configuraciones mediante fixtures y ejecutar las pruebas de manera individual o agrupada.
 
-# Resultado: \*\*7 pruebas aprobadas de 7 ejecutadas\*\*.
+El patrón Page Object Model facilita la reutilización de acciones y el mantenimiento de los selectores de la aplicación.
 
-# 
+## 8. Resultados de ejecución
 
-# Para reproducir estos resultados es necesario contar con el dispositivo Android conectado, Appium activo y la configuración correspondiente.
+En las ejecuciones integradas realizadas durante el desarrollo se obtuvieron los siguientes resultados:
 
-# 
+| Módulo | Pruebas aprobadas |
 
-# \## 9. Documentación adicional
+|---|---:|
 
-# 
+| Automatización móvil | 4 |
 
-# \- `TEST\_CASES.md`: descripción de los escenarios de prueba, precondiciones, pasos, resultados esperados y prioridades.
+| Automatización API | 3 |
 
-# \- `AI\_USAGE.md`: documentación del uso de herramientas de inteligencia artificial durante el desarrollo del proyecto.
+| **Total** | **7** |
 
-# 
+Resultado registrado: **7 pruebas aprobadas de 7 ejecutadas**.
 
-# \## 10. Consideraciones
+Los resultados corresponden a las ejecuciones realizadas durante el desarrollo. Para verificar el estado actual, se recomienda ejecutar nuevamente la suite completa.
 
-# 
+Para reproducir las pruebas móviles es necesario contar con el dispositivo Android conectado, Appium activo, la aplicación instalada y el identificador del dispositivo correctamente configurado.
 
-# JSONPlaceholder es un servicio de prueba que simula operaciones sobre recursos REST. Las operaciones de creación no representan persistencia real de información.
+## 9. Documentación adicional
 
-# 
+- `TEST_CASES.md`: descripción de los escenarios de prueba, precondiciones, pasos, resultados esperados y prioridades.
 
-# La aplicación móvil y el servicio API se prueban de manera independiente; no existe integración funcional entre ambos dentro de este proyecto.
+- `AI_USAGE.md`: documentación del uso de herramientas de inteligencia artificial durante el desarrollo del proyecto.
 
+- `requirements.txt`: dependencias de Python y sus versiones.
 
+## 10. Consideraciones
 
+JSONPlaceholder es un servicio de prueba que simula operaciones sobre recursos REST. Las operaciones de creación no representan persistencia real de información.
+
+La aplicación móvil y el servicio API se prueban de manera independiente; no existe integración funcional entre ambos dentro de este proyecto.
+
+Las pruebas móviles requieren un dispositivo Android compatible, conexión USB autorizada, Appium activo y la aplicación de prueba instalada.

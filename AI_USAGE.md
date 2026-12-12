@@ -1,204 +1,141 @@
+# Uso de herramientas de inteligencia artificial
 
-
-\# Uso de herramientas de inteligencia artificial
-
-
-
-\## 1. Herramienta utilizada
-
-
+## 1. Herramienta utilizada
 
 Durante el desarrollo de este proyecto se utilizó ChatGPT como herramienta de apoyo para el aprendizaje, la implementación, la depuración y la documentación de las pruebas automatizadas.
 
+La inteligencia artificial se utilizó como recurso de consulta y orientación técnica. Las instrucciones y propuestas de código se revisaron y ejecutaron durante el desarrollo, verificando los resultados obtenidos en el entorno local.
 
+## 2. Actividades en las que se utilizó
 
-La inteligencia artificial se utilizó como recurso de consulta y orientación técnica. Las instrucciones se revisaron y ejecutaron durante el desarrollo, verificando los resultados obtenidos en el entorno local.
+### Configuración del entorno
 
+- Orientación para instalar y configurar Python, Appium, Node.js y UiAutomator2.
 
+- Configuración de la conexión entre Appium y el dispositivo Android.
 
-\## 2. Actividades en las que se utilizó
+- Identificación y solución de problemas de comunicación con el dispositivo.
 
+### Desarrollo de la automatización móvil
 
+- Explicación de los conceptos de Appium y Pytest.
 
-\### Configuración del entorno
+- Orientación para identificar elementos de la interfaz mediante selectores.
 
+- Implementación de escenarios de inicio de sesión, navegación y carrito de compras.
 
+- Organización del código mediante el patrón Page Object Model (POM).
 
-\- Orientación para instalar y configurar Python, Appium, Node.js y UiAutomator2.
+- Uso de fixtures y esperas explícitas para mejorar la ejecución de las pruebas.
 
-\- Configuración de la conexión entre Appium y el dispositivo Android.
+### Desarrollo de las pruebas de API
 
-\- Identificación y solución de problemas de comunicación con el dispositivo.
+- Explicación del funcionamiento de las API REST y los métodos HTTP.
 
+- Orientación para implementar solicitudes GET y POST utilizando Requests.
 
+- Validación de códigos de respuesta y encabezados HTTP.
 
-\### Desarrollo de la automatización móvil
+- Implementación de validaciones mediante JSON Schema.
 
+- Configuración de variables de entorno y separación de datos de configuración.
 
+### Depuración y documentación
 
-\- Explicación de los conceptos de Appium y Pytest.
+- Análisis de errores presentados durante la ejecución de las pruebas.
 
-\- Orientación para identificar elementos de la interfaz mediante selectores.
+- Orientación para corregir problemas de configuración y organización del proyecto.
 
-\- Implementación de escenarios de inicio de sesión, navegación y carrito de compras.
+- Apoyo en la elaboración de README.md y TEST\_CASES.md.
 
-\- Organización del código mediante el patrón Page Object Model (POM).
+## 3. Ejemplos de prompts y resultados obtenidos
 
-\- Uso de fixtures y esperas explícitas para mejorar la ejecución de las pruebas.
+### Prompt 1. Organización de las pruebas móviles con Pytest
 
+**Consulta realizada:**
 
+"¿Cómo puedo organizar las pruebas automatizadas de una aplicación Android utilizando Appium, Python, Pytest y el patrón Page Object Model?"
 
-\### Desarrollo de las pruebas de API
+**Resultado obtenido:**
 
+Se obtuvo orientación para separar las responsabilidades de las pruebas y las páginas de la aplicación. Como resultado, se organizaron los archivos de automatización en las carpetas `tests` y `pages`, se implementaron clases para gestionar las pantallas y se utilizaron fixtures para configurar el controlador de Appium.
 
+Esta organización permitió desarrollar y ejecutar pruebas de inicio de sesión, navegación al detalle de productos y operaciones del carrito.
 
-\- Explicación del funcionamiento de las API REST y los métodos HTTP.
+### Prompt 2. Validación de respuestas de una API
 
-\- Orientación para implementar solicitudes GET y POST utilizando Requests.
+**Consulta realizada:**
 
-\- Validación de códigos de respuesta y encabezados HTTP.
+"¿Cómo puedo validar una respuesta GET de una API REST utilizando Requests, Pytest y JSON Schema, incluyendo el código HTTP, el encabezado Content-Type y el tiempo de respuesta?"
 
-\- Implementación de validaciones mediante JSON Schema.
+**Resultado obtenido:**
 
-\- Configuración de variables de entorno y separación de datos de configuración.
+Se obtuvo orientación para implementar una solicitud GET y validar el código de respuesta, el tipo de contenido y la estructura de los datos mediante JSON Schema. También se incorporó una comprobación del tiempo de respuesta inferior a 1.5 segundos.
 
+Estas orientaciones se aplicaron en la función `test\_consultar\_post` del archivo `api\_tests/test\_api.py`.
 
+## 4. Errores y correcciones durante el uso de IA
 
-\### Depuración y documentación
+### Error 1. Propuesta inicial de ubicación de las fixtures
 
+**Situación:**
 
+Durante la organización inicial del proyecto se utilizó un archivo `conftest.py` dentro de la carpeta `tests` para las fixtures móviles. Al ejecutar todas las pruebas desde la raíz del proyecto, Pytest no encontraba la fixture `driver` en los casos correspondientes.
 
-\- Análisis de errores presentados durante la ejecución de las pruebas.
-
-\- Orientación para corregir problemas de configuración y organización del proyecto.
-
-\- Apoyo en la elaboración de README.md y TEST\_CASES.md.
-
-
-
-\## 3. Ejemplos de consultas realizadas
-
-
-
-Los siguientes ejemplos representan consultas realizadas durante el proceso de desarrollo:
-
-
-
-\- ¿Cómo configurar Appium para automatizar una aplicación Android desde Python?
-
-\- ¿Cómo identificar los elementos de una pantalla utilizando UiAutomator2?
-
-\- ¿Cómo implementar el patrón Page Object Model en un proyecto con Pytest?
-
-\- ¿Cómo validar una respuesta GET y una solicitud POST utilizando Requests?
-
-\- ¿Cómo utilizar JSON Schema para validar la estructura de una respuesta JSON?
-
-\- ¿Por qué Pytest no encuentra una fixture cuando ejecuto las pruebas desde la raíz del proyecto?
-
-
-
-\## 4. Errores encontrados y correcciones
-
-
-
-\### Error 1. Pytest no encontraba las fixtures móviles
-
-
-
-\*\*Situación:\*\*
-
-
-
-Al ejecutar todas las pruebas desde la raíz del proyecto, las pruebas de API se ejecutaban correctamente, pero las pruebas móviles presentaban el error:
-
-
+El error presentado fue:
 
 `fixture 'driver' not found`
 
+**Detección y corrección:**
 
+Al analizar el error se identificó que las pruebas de API y las pruebas móviles estaban en carpetas diferentes y no compartían correctamente la configuración de las fixtures.
 
-\*\*Análisis y corrección:\*\*
+Se corrigió la organización creando un archivo `conftest.py` en la raíz del proyecto, donde quedaron disponibles las fixtures necesarias para la ejecución de las pruebas.
 
+**Resultado:**
 
+Pytest reconoció las fixtures y pudo ejecutar las pruebas móviles y de API desde la estructura organizada del proyecto.
 
-El archivo `conftest.py` que contenía las fixtures móviles estaba ubicado dentro de la carpeta `tests`. Por esta razón, las pruebas ubicadas en `api\_tests` no podían acceder a esas fixtures.
+### Error 2. Fallos intermitentes en las pruebas de inicio de sesión
 
-
-
-Se creó un archivo `conftest.py` en la raíz del proyecto para proporcionar las fixtures compartidas a ambas carpetas.
-
-
-
-\*\*Resultado:\*\* Pytest reconoció las fixtures y pudo recopilar las siete pruebas.
-
-
-
-\### Error 2. Fallos intermitentes en las pruebas de inicio de sesión
-
-
-
-\*\*Situación:\*\*
-
-
+**Situación:**
 
 Durante una ejecución integrada, las pruebas de inicio de sesión presentaron errores `TimeoutException` al intentar localizar elementos del menú.
 
-
-
-\*\*Análisis y corrección:\*\*
-
-
+**Análisis y corrección:**
 
 Se ejecutaron individualmente las pruebas de inicio de sesión y posteriormente se ejecutaron todas las pruebas móviles en conjunto.
 
-
-
 Las pruebas pasaron en esas ejecuciones, lo que permitió identificar que el fallo inicial no era reproducible y podía estar relacionado con la sincronización o el estado de la aplicación durante la ejecución.
-
-
 
 Se repitió la ejecución integrada para comprobar el resultado.
 
+**Resultado:**
 
+Las cuatro pruebas móviles finalizaron correctamente en la ejecución integrada posterior.
 
-\*\*Resultado:\*\* Las siete pruebas finalizaron correctamente en la última ejecución integrada.
-
-
-
-\## 5. Validación del trabajo
-
-
+## 5. Validación del trabajo
 
 Las propuestas de código y las instrucciones recibidas se revisaron y ejecutaron en el entorno local.
 
-
-
 La validación se realizó mediante Pytest, comprobando los resultados de las pruebas móviles y de API.
 
+En una ejecución integrada anterior se obtuvieron los siguientes resultados:
 
+- 4 pruebas móviles aprobadas.
 
-La última ejecución integrada reportó:
+- 3 pruebas de API aprobadas.
 
+- 7 pruebas aprobadas en total.
 
+Posteriormente, después de ajustar la configuración de la URL de la API mediante variables de entorno, se ejecutaron nuevamente las tres pruebas de API y todas finalizaron correctamente:
 
-\- 4 pruebas móviles aprobadas.
+- 3 pruebas de API aprobadas.
 
-\- 3 pruebas de API aprobadas.
+- 0 pruebas fallidas.
 
-\- 7 pruebas aprobadas en total.
-
-
-
-\## 6. Consideraciones
-
-
+## 6. Consideraciones
 
 ChatGPT se utilizó como herramienta de asistencia técnica y aprendizaje. Su uso no reemplazó la ejecución ni la validación de las pruebas en el entorno de desarrollo.
 
-
-
 El proceso permitió reforzar conocimientos sobre automatización móvil, pruebas de API, programación en Python, depuración y buenas prácticas de QA.
-
-
-
