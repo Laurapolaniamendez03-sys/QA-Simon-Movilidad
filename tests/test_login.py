@@ -1,6 +1,8 @@
+
 from pages.login_page import LoginPage
 from appium.webdriver.common.appiumby import AppiumBy
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import StaleElementReferenceException
 
 
 def test_login_exitoso(driver, test_data):
@@ -26,12 +28,23 @@ def test_login_exitoso(driver, test_data):
     # Verificar que el acceso fue exitoso
     wait = WebDriverWait(driver, 15)
 
-    wait.until(
-        lambda d: d.find_element(
-            AppiumBy.ACCESSIBILITY_ID,
-            "View menu"
-        )
-    ).click()
+    def abrir_menu(d):
+        try:
+            boton_menu = d.find_element(
+                AppiumBy.ACCESSIBILITY_ID,
+                "View menu"
+            )
+
+            if boton_menu.is_displayed() and boton_menu.is_enabled():
+                boton_menu.click()
+                return True
+
+        except StaleElementReferenceException:
+            return False
+
+        return False
+
+    wait.until(abrir_menu)
 
     opcion_logout = wait.until(
         lambda d: d.find_element(
