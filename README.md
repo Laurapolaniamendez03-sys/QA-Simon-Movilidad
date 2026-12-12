@@ -288,6 +288,24 @@ com.saucelabs.mydemoapp.android
 
 ```
 
+**Descarga e instalación de la aplicación:**
+
+Descargar el APK oficial de Sauce Labs desde:
+
+https://github.com/saucelabs/my-demo-app-android/releases/download/2.3.0/mda-2.3.0-27.apk
+
+Conectar el dispositivo Android al computador y ejecutar desde CMD, ajustando la ruta del archivo descargado:
+
+```cmd
+"%ANDROID_HOME%\platform-tools\adb.exe" install "C:\ruta\al\archivo\mda-2.3.0-27.apk"
+```
+
+Verificar la instalación:
+
+```cmd
+"%ANDROID_HOME%\platform-tools\adb.exe" shell pm path com.saucelabs.mydemoapp.android
+```
+
 El proyecto utiliza un dispositivo físico porque permitió ejecutar las pruebas directamente en el teléfono disponible durante el desarrollo, sin depender de un emulador.
 
 ### 5.6. Configurar las variables de entorno de API
